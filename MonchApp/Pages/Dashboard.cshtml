@@ -1,0 +1,141 @@
+﻿@page
+@model MonchApp.Pages.DashboardModel
+@{
+}
+<main>
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">🍽 Restaurantes</h2>
+            <p class="text-muted">Descubre restaurantes disponibles en monchApp</p>
+        </div>
+
+        <button class="btn btn-danger" data-mdb-toggle="modal" data-mdb-target="#modalCrear">
+            <i class="fas fa-plus"></i> Nuevo Restaurante
+        </button>
+    </div>
+
+    <div class="row">
+        @foreach (var restaurante in Model.Restaurantes)
+        {
+            <div class="col-md-4 mb-4">
+
+                <div class="card shadow-3 hover-shadow">
+
+                    <div class="bg-image hover-overlay ripple">
+                        <img src="img/monchapp.png"
+                             class="img-fluid w-100"
+                             style="height:200px; object-fit:cover;" />
+
+                        <a href="#!">
+                            <div class="mask"></div>
+                        </a>
+                    </div>
+
+                    <!-- Contenido -->
+                    <div class="card-body">
+
+                        <div class="d-flex justify-content-between">
+
+                            <h5 class="card-title">
+                                @restaurante.Nombre
+                            </h5>
+
+                            @if (restaurante.Activo)
+                            {
+                                <span class="badge bg-success">Activo</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Inactivo</span>
+                            }
+
+                        </div>
+
+                        <p class="text-muted small">
+                            @restaurante.Descripcion
+                        </p>
+
+                        <p class="small mb-2">
+                            <i class="fas fa-map-marker-alt text-danger"></i>
+                            @restaurante.Direccion
+                        </p>
+
+                        <p class="small mb-3">
+                            <i class="fas fa-phone"></i>
+                            @restaurante.Telefono
+                        </p>
+                        <div class="d-flex justify-content-between">
+
+                            <button class="btn btn-sm btn-outline-primary"
+                                    data-mdb-toggle="modal"
+                                    data-mdb-target="#modalEditar">
+                                Editar
+                            </button>
+
+                            <button class="btn btn-sm btn-outline-danger">
+                                Desactivar
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+    </div>
+</div>
+
+<div class="modal fade" id="modalCrear" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <form method="post" asp-page-handler="CrearRestaurante">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Nuevo Restaurante</h5>
+                    <button type="button" class="btn-close" data-mdb-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="form-outline mb-3">
+                        <input asp-for="Restaurante.Nombre" class="form-control" />
+                        <label class="form-label">Nombre</label>
+                    </div>
+
+                    <div class="form-outline mb-3">
+                        <input asp-for="Restaurante.Descripcion" class="form-control" />
+                        <label class="form-label">Descripción</label>
+                    </div>
+
+                    <div class="form-outline mb-3">
+                        <input asp-for="Restaurante.Direccion" class="form-control" />
+                        <label class="form-label">Dirección</label>
+                    </div>
+
+                    <div class="form-outline mb-3">
+                        <input asp-for="Restaurante.Telefono" class="form-control" />
+                        <label class="form-label">Teléfono</label>
+                    </div>
+
+                    <div class="form-check">
+                        <input asp-for="Restaurante.Activo" class="form-check-input" />
+                        <label class="form-check-label">Activo</label>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-mdb-dismiss="modal">Cancelar</button>
+                    <button class="btn btn-danger">Guardar</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+</main>
